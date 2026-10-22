@@ -12,9 +12,12 @@ CFLAGS := -std=c99 -Wall -Wextra -Werror -Os -mcpu=cortex-m0plus -mthumb \
 	-I$(FREERTOS_CONFIG_DIR)
 
 .PHONY: all clean check-g3519 check-l1116 check-example-g3519 \
-	check-example-l1116
+	check-example-l1116 conductivity-test
 
 all: mmi2c.o
+
+conductivity-test:
+	$(MAKE) -C examples/conductivity_board test
 
 mmi2c.o: src/mmi2c.c include/mmi2c.h
 	$(CC) $(CFLAGS) -c $< -o $@

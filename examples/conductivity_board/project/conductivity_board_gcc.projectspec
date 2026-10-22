@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CCS GNU import template, patterned on MSPM0 SDK 2.11 projectspecs.
+     Application and dependency sources match the supplied Makefile.
+     CCS import/build has not been exercised in this development environment.
+     Import links repository sources: edits in CCS update the checkout.
+     SysConfig companion is excluded; board.c performs initialization.
+     An installed SDK must provide FreeRTOS 11.2.0 port.c + portasm.c. -->
+<projectSpec>
+    <applicability>
+        <when><context deviceFamily="ARM" deviceId="MSPM0L1116"/></when>
+    </applicability>
+    <project name="conductivity_board_gcc"
+        title="Conductivity board (MSPM0L1116, GCC)"
+        device="MSPM0L1116"
+        configurations="Debug"
+        toolChain="GNU"
+        connection="TIXDS110_Connection.xml"
+        products="MSPM0-SDK"
+        ignoreDefaultDeviceSettings="true"
+        ignoreDefaultCCSSettings="true"
+        compilerBuildOptions="
+            -D__MSPM0L1116__
+            -DCB_USE_SENSOR_STUBS=0 -DCB_SENSOR_PROFILE_CONFIRMED=0
+            -I${PROJECT_ROOT}/src -I${PROJECT_ROOT}/src/config
+            -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/source
+            -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/third_party/CMSIS/Core/Include
+            -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/kernel/freertos/Source/include
+            -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/kernel/freertos/Source/portable/GCC/ARM_CM0
+            -I${CG_TOOL_ROOT}/arm-none-eabi/include
+            -std=c11 -Os -g3 -mcpu=cortex-m0plus -mthumb
+            -ffunction-sections -fdata-sections -fno-common -Wall -Wextra
+        "
+        linkerBuildOptions="
+            -mcpu=cortex-m0plus -mthumb -nostartfiles
+            --specs=nano.specs --specs=nosys.specs
+            -T${PROJECT_ROOT}/project/mspm0l1116.lds
+            -Wl,--gc-sections,--print-memory-usage
+        "
+        description="Five static FreeRTOS tasks; handwritten HAL; no generated initialization. See README and PORTING before enabling the analog profile.">
+        <file path="../src/main.c" action="link" targetDirectory="src" excludeFromBuild="false"/>
+        <file path="../src/app/app.c" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/app.h" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/app_internal.h" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/comms_task.c" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/conductivity_task.c" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/memory_task.c" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/sensing_task.c" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/watchdog_task.c" action="link" targetDirectory="src/app" excludeFromBuild="false"/>
+        <file path="../src/app/test/sensor_stub.c" action="link" targetDirectory="src/app/test" excludeFromBuild="false"/>
+        <file path="../src/app/test/sensor_stub.h" action="link" targetDirectory="src/app/test" excludeFromBuild="false"/>
+        <file path="../src/config/FreeRTOSConfig.h" action="link" targetDirectory="src/config" excludeFromBuild="false"/>
+        <file path="../src/config/board_config.h" action="link" targetDirectory="src/config" excludeFromBuild="false"/>
+        <file path="../src/config/project_config.h" action="link" targetDirectory="src/config" excludeFromBuild="false"/>
+        <file path="../src/product/common.h" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/conductivity_hooks.c" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/conductivity_hooks.h" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/protocol.c" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/protocol.h" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/settings.c" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/settings.h" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/settings_store.c" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/product/settings_store.h" action="link" targetDirectory="src/product" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/ad7124.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/ad7124.h" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/board.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/board_hal.h" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/dac60501.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/dac60501.h" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/flash.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/i2c_target.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/i2c_target.h" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/pca9615.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/pca9615.h" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/rtc.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/rtc.h" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/spi_hal.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/timer_delay.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/wrapper/hal/watchdog.c" action="link" targetDirectory="src/wrapper/hal" excludeFromBuild="false"/>
+        <file path="../src/config/board.syscfg" action="link" targetDirectory="src/config" excludeFromBuild="true"/>
+        <file path="mspm0l1116.lds" action="link" targetDirectory="project" excludeFromBuild="true"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/devices/msp/m0p/startup_system_files/gcc/startup_mspm0l111x_gcc.c" action="link" targetDirectory="sdk/startup" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/dl_common.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/dl_i2c.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/dl_spi.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/dl_timer.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/dl_flashctl.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/dl_rtc_common.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/dl_lfss.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/m0p/dl_factoryregion.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib/m0p/sysctl/dl_sysctl_mspm0l111x.c" action="link" targetDirectory="sdk/driverlib" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/kernel/freertos/Source/tasks.c" action="link" targetDirectory="sdk/freertos" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/kernel/freertos/Source/queue.c" action="link" targetDirectory="sdk/freertos" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/kernel/freertos/Source/list.c" action="link" targetDirectory="sdk/freertos" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/kernel/freertos/Source/portable/GCC/ARM_CM0/port.c" action="link" targetDirectory="sdk/freertos" excludeFromBuild="false"/>
+        <file path="${COM_TI_MSPM0_SDK_INSTALL_DIR}/kernel/freertos/Source/portable/GCC/ARM_CM0/portasm.c" action="link" targetDirectory="sdk/freertos" excludeFromBuild="false"/>
+    </project>
+</projectSpec>

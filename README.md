@@ -7,6 +7,10 @@ devices. The public transfer API is synchronous and thread-safe:
 mmi2c_result_t result = mmi2c_transfer(&i2c, &transfer);
 ```
 
+For the separate MSPM0L1116 sensor board with an I2C **target**, ADC/DAC
+drivers, and five FreeRTOS tasks, see
+[the conductivity-board project](examples/conductivity_board/README.md).
+
 The calling task sleeps while the hardware is busy. The I2C ISR handles one
 IIDX event, records the result, and wakes that task with a direct task
 notification. There is no application polling function or I2C state machine to

@@ -184,3 +184,9 @@ FreeRTOS sensor-to-Apollo3 flow.
 - [MSPM0 SDK examples guide](https://software-dl.ti.com/msp430/esd/MSPM0-SDK/latest/docs/english/sdk_users_guide/doc_guide/doc_guide-srcs/examples_guide.html)
 - [FreeRTOS task notifications](https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/03-Direct-to-task-notifications/01-Task-notifications)
 - NXP PCA9615 data sheet, Rev. 2
+
+## PTX30W Windows assembly test
+
+The [PTX30W factory-test tool](tools/ptx30w_factory_test/README.md) includes a
+Python I2C communication test, Windows launcher, and FTDI cable setup instructions.
+It is a bench-validation starter; physical hardware qualification is still required.

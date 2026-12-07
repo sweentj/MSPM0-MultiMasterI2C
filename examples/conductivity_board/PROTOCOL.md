@@ -33,6 +33,11 @@ Version is 1; request IDs are host-selected bytes. Payload integers are
 little endian. Lengths must be exact. C struct padding is never transmitted.
 The maximum frame is 32 bytes. Application payloads are at most 27 bytes.
 
+Production modules require host reads and writes of up to 256 flash data bytes.
+This version implements the bring-up commands listed below. The proposed bulk
+flash handoff, status polling and open wire-format decisions are documented in
+the [module architecture](MODULE_ARCHITECTURE.md#bulk-flash-transfers).
+
 Immediately after receiving a command, the ISR publishes a matching BUSY
 response with no payload. Poll reads; do not resend a mutating command simply
 because its task has not run yet. START_MEASUREMENT and SAVE_CONFIG have a

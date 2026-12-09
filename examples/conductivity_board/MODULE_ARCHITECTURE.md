@@ -12,6 +12,8 @@ The local bring-up example uses five tasks on an MSPM0L1116, an AD7124-4 ADC, a 
 
 ## Execution and ownership
 
+The [firmware state machines](STATE_MACHINES.md) show how the two tasks, conductivity driver and shared flash payload slot respond to events.
+
 | Context | Owns | Wakes or runs for |
 | --- | --- | --- |
 | I²C peripheral and ISR | Active RX transfer, FIFO service and a stable view of the current TX reply | Bus events. Receive into transport storage or a reserved flash payload slot. Seal the transfer at the agreed boundary and report overflow. |
